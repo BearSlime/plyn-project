@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Task</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <script src="{% static 'scripts.js' %}"></script>
+</head>
+<body>
+<div class="container">
+    <h1>일정 삭제</h1>
+
+    <div class="form-card">
+        <p><strong>"{{ task.title }}"</strong> 일정을 삭제하시겠습니까?</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">삭제</button>
+            <a class="btn" href="{% url 'task_list' %}">취소</a>
+        </form>
+    </div>
+</div>
+</body>
+</html>

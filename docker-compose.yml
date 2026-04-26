@@ -1,0 +1,43 @@
+services:
+  plyntest:
+    build: ./myPlyn
+    networks:
+      - mynetwork
+    depends_on:
+      - postgrestest
+    volumes:
+      - static_volume:/usr/src/app/plyn_project/staticfiles
+    restart: always
+    ports:
+      - "8000:8000"
+
+  nginxtest:
+    build: ./myNginx
+    networks:
+      - mynetwork
+    ports:
+      - "80:80"
+    depends_on:
+      - plyntest
+    volumes:
+      - static_volume:/usr/src/app/staticfiles
+    restart: always
+
+  postgrestest:
+    image: postgres:15.4
+    networks:
+      - mynetwork
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: postgres
+    volumes:
+      - myvolume:/var/lib/postgresql/data
+    restart: always
+
+networks:
+  mynetwork:
+
+volumes:
+  myvolume:
+  static_volume:

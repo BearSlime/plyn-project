@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>Plyn</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <script src="{% static 'scripts.js' %}"></script>
+</head>
+<body>
+<div class="container">
+    <h1>Plyn - 일정 관리</h1>
+
+    <div class="progress-box">
+        <h2>완료율: {{ completion_rate }}%</h2>
+    </div>
+
+    {% if today_tasks %}
+    <div class="alert-box">
+        오늘 마감인 일정이 있습니다!
+    </div>
+    <script>
+        alert("오늘 마감인 일정이 있습니다!");
+    </script>
+    {% endif %}
+
+    <a class="btn" href="{% url 'task_new' %}">새 일정 추가</a>
+
+    {% for task in tasks %}
+    <div class="task-card
+        {% if task.priority == 'HIGH' %}high{% elif task.priority == 'MEDIUM' %}medium{% else %}low{% endif %}">
+        
+        <div class="task-title {% if task.completed %}completed{% endif %}">
+            {{ task.title }}
+        </div>
+
+        <p>{{ task.description }}</p>
+
+        <p>마감일: {{ task.due_date }}</p>
+        <p>우선순위: {{ task.get_priority_display }}</p>
+
+        {% if task.completed %}
+            <p>상태: 완료</p>
+        {% else %}
+            <p>상태: 진행중</p>
+        {% endif %}
+
+        <a class="btn" href="{% url 'task_toggle' task.pk %}">완료 변경</a>
+        <a class="btn" href="{% url 'task_edit' task.pk %}">수정</a>
+        <a class="btn btn-danger delete-check" href="{% url 'task_delete' task.pk %}">삭제</a>
+    </div>
+    {% empty %}
+    <p>등록된 일정이 없습니다.</p>
+    {% endfor %}
+</div>
+</body>
+</html>
